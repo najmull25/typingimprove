@@ -180,6 +180,13 @@ body.dark .my-plan { background:#1e293b; }
 .btn-no { background:#dc2626; }
 @media (max-width:720px) { .admin-row { grid-template-columns:1fr; } }
 
+/* ===== লিডারবোর্ড ===== */
+.lb-table { width:100%; border-collapse:collapse; }
+.lb-table th, .lb-table td { padding:10px 12px; text-align:left; border-bottom:1px solid #e2e8f0; }
+body.dark .lb-table th, body.dark .lb-table td { border-bottom-color:#334155; }
+.lb-table th { color:#64748b; font-size:.9rem; }
+.lb-table tr.me { background:rgba(59,130,246,.12); font-weight:700; }
+
 /* ===== সাইড ড্রয়ার (My Passages) ===== */
 .drawer-overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); opacity:0; pointer-events:none; transition:opacity .25s; z-index:90; }
 .drawer-overlay.open { opacity:1; pointer-events:auto; }
@@ -222,8 +229,8 @@ body.dark .drawer-header { border-bottom-color:#334155; }
       <a href="#" id="navPractice"><span>⚡</span> Practice</a>
       <a href="#" id="navDashboard"><span>📊</span> Dashboard</a>
       <a href="#" id="navHistory"><span>🕘</span> History</a>
-      <!-- লুকানো: পুরোনো auth.js এই আইডি খোঁজে, মুছবেন না -->
-      <a href="#" id="navLeaderboard" style="display: none"></a>
+      <!-- নতুন: লিডারবোর্ড -->
+      <a href="#" id="navLeaderboard"><span>🏅</span> Leaderboard</a>
       <!-- শুধু অ্যাডমিনকে দেখাবে -->
       <a href="#" id="navAdmin" style="display: none"><span>🛡️</span> Admin</a>
     </nav>
@@ -418,8 +425,12 @@ body.dark .drawer-header { border-bottom-color:#334155; }
         <div id="myPayments" class="history-box">লোড হচ্ছে...</div>
       </section>
 
-      <!-- লুকানো: পুরোনো auth.js এই আইডিগুলো খোঁজে, মুছবেন না -->
-      <section class="page-section" id="leaderboardPage" style="display: none"><div id="leaderboardBox"></div></section>
+      <!-- ৫. নতুন: লিডারবোর্ড (ভেতরের তথ্য src/auth.js ভরে দেয়) -->
+      <section class="page-section" id="leaderboardPage">
+        <h2>🏅 Leaderboard</h2>
+        <p class="result-note">সেরা ২০ জনের সর্বোচ্চ WPM। তালিকায় নাম আসতে Google দিয়ে লগইন করে টেস্ট দিন।</p>
+        <div id="leaderboardBox" class="history-box">লোড হচ্ছে...</div>
+      </section>
 
       <!-- ৬. নতুন: অ্যাডমিন প্যানেল (ইউজার অ্যাপ্রুভ/রিজেক্ট) -->
       <section class="page-section" id="adminPage">
@@ -533,7 +544,7 @@ body.dark .drawer-header { border-bottom-color:#334155; }
 <script type="module" src="./src/dashboard/dashboard.js"></script>
 <script type="module" src="./src/history/history.js"></script>
 <script type="module" src="./src/main.js"></script>
-<!-- নতুন: লগইন ও প্ল্যান -->
+<!-- নতুন: লগইন ও লিডারবোর্ড -->
 <script type="module" src="./src/auth.js"></script>
 </body>
 </html>
